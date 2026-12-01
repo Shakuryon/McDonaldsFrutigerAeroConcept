@@ -6,8 +6,13 @@
   .rewards { gap: 2rem; }
 }
 
+@media (max-width: 1024px) {
+  .nav a { font-size: .64rem; padding: .45rem .5rem; letter-spacing: .03em; }
+}
+
 @media (max-width: 860px) {
   .nav { display: none; }
+  .bar--main { justify-content: flex-end; }
   .rewards { flex-direction: column; text-align: center; }
   .rewards-copy { align-items: center; }
   .store-badges { justify-content: center; }
@@ -16,9 +21,10 @@
 }
 
 @media (max-width: 600px) {
-  .topbar { padding: .45rem .45rem .45rem 1rem; }
-  .wordmark-text { font-size: 1.05rem; }
-  .wordmark-tag { font-size: .52rem; }
+  .topbar { width: calc(100% - 20px); }
+  .navbar { gap: 8px; }
+  .bar { height: 44px; }
+  .bar--cap { flex-basis: 26px; }
   .hero { padding: 130px 5vw 120px; }
   .hero h1 { font-size: 3.1rem; }
   .hero-sub { font-size: 1rem; }
@@ -36,7 +42,7 @@
   .slot--float { width: 90px; opacity: .8; }
   .slot--float-l { left: -10px; top: 70%; }
   .slot--float-r { right: -10px; top: 18%; }
-  .slot--logo { width: 34px; height: 34px; }
+  .slot--logo { width: 84px; height: 66px; }
 }
 
 /* Less motion = stiller water, same experience */

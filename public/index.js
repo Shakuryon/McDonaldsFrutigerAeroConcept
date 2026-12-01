@@ -22,6 +22,12 @@
       e.target.parentElement.classList.add('is-missing');
     }
   }, true);
+  // catch images that already failed before this script ran (e.g. the header logo)
+  const checkSlots = () => $$('.slot img').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) img.parentElement.classList.add('is-missing');
+  });
+  checkSlots();
+  addEventListener('load', checkSlots);
   let scrollBoost = 0;
 
   /* =========================================================

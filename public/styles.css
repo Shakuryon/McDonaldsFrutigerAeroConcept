@@ -289,66 +289,119 @@ button { font: inherit; cursor: pointer; }
 /* =========================================================
    HEADER
    ========================================================= */
+/* 2006-style split bar:  [cap piece]  [logo]  [main bar with nav + bag]
+   one flex row; the logo sits in the gap and never touches either piece */
 .topbar {
   position: sticky;
-  top: 14px;
+  top: 18px;
   z-index: 50;
-  margin: 14px auto 0;
-  width: min(1180px, calc(100% - 24px));
+  width: min(1200px, calc(100% - 32px));
+  margin: 26px auto 0;
+}
+.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  position: relative;
+  height: 52px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg,
+      #8fe2ff 0%, #3fb2f5 18%, #1a7fe0 46%,
+      #0a4fa8 50%, #0b5cbf 72%, #2a8fe8 100%);
+  border: 1px solid rgba(200,242,255,.85);
+  box-shadow:
+    0 12px 30px rgba(0,8,30,.55),
+    0 0 26px rgba(111,216,255,.35),
+    inset 0 -3px 6px rgba(1,10,31,.45),
+    inset 0 2px 0 rgba(255,255,255,.75);
+}
+.bar::before {                       /* shiny highlight strip across the top half */
+  content: '';
+  position: absolute;
+  left: 14px; right: 14px; top: 3px;
+  height: 42%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.08));
+  pointer-events: none;
+}
+.bar--cap { flex: 0 0 64px; }        /* the short broken-off left piece */
+.bar--main {
+  flex: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .55rem .6rem .55rem 1.3rem;
+  padding: 0 .45rem 0 .6rem;
+}
+.bar--main::after {                  /* soft travelling shine */
+  content: '';
+  position: absolute;
+  inset: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(111,216,255,.28), rgba(4,48,110,.45));
-  border: 1px solid var(--glass-edge);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  box-shadow: 0 12px 34px rgba(0,8,30,.5), inset 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.28) 50%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
+  animation: barShine 7s ease-in-out infinite;
+  pointer-events: none;
 }
-.wordmark { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
-.wordmark-text {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 1.25rem;
-  letter-spacing: -.02em;
-  background: linear-gradient(180deg, var(--yellow-hi) 0%, var(--yellow) 48%, var(--yellow-lo) 52%, var(--yellow) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(60,25,0,.7)) drop-shadow(0 0 12px rgba(255,203,5,.35));
+@keyframes barShine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+
+/* logo: its own item in the row, taller than the bars */
+.brand {
+  flex: 0 0 auto;
+  display: flex;
+  text-decoration: none;
+  transition: transform .3s var(--ease);
 }
-.wordmark-text--lg { font-size: clamp(2rem, 5vw, 3.2rem); }
-.wordmark-tag { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--crystal); font-weight: 800; margin-top: .3rem; }
-.nav { display: flex; gap: .2rem; }
+.brand:hover { transform: scale(1.06) rotate(-3deg); }
+.slot--logo { width: 118px; height: 92px; border-radius: 18px; }
+.slot--logo img { filter: drop-shadow(0 6px 10px rgba(0,8,30,.6)) drop-shadow(0 0 14px rgba(111,216,255,.35)); }
+
+.nav {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: .2rem;
+}
 .nav a {
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 500;
-  font-size: .78rem;
+  font-weight: 700;
+  font-size: .74rem;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--ice);
-  padding: .55rem .95rem;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(1,10,31,.7), 0 0 10px rgba(111,216,255,.5);
+  padding: .5rem .8rem;
   border-radius: 999px;
-  transition: background .2s, color .2s;
+  white-space: nowrap;
+  transition: background .2s, color .2s, text-shadow .2s;
 }
-.nav a:hover { background: rgba(200,242,255,.18); color: #fff; }
+.nav a:hover {
+  color: var(--yellow);
+  background: rgba(1,10,31,.25);
+  text-shadow: 0 1px 0 rgba(60,25,0,.8), 0 0 12px rgba(255,203,5,.6);
+}
 .bag-btn {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: .5rem;
-  border: 1px solid rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.8);
   border-radius: 999px;
-  padding: .6rem .7rem .6rem 1.1rem;
+  padding: .5rem .6rem .5rem 1rem;
   font-family: var(--display);
   font-weight: 700;
-  font-size: .8rem;
+  font-size: .76rem;
   text-transform: uppercase;
   color: #4a2800;
   background: linear-gradient(180deg, var(--yellow-hi), var(--yellow) 50%, var(--yellow-lo));
-  box-shadow: 0 8px 22px rgba(255,190,0,.3);
+  box-shadow: 0 4px 14px rgba(255,190,0,.35), inset 0 -2px 4px rgba(150,70,0,.3);
   transition: transform .2s;
 }
 .bag-btn:hover { transform: scale(1.05); }
@@ -363,7 +416,7 @@ button { font: inherit; cursor: pointer; }
   border-radius: 999px;
   background: var(--abyss);
   color: var(--yellow);
-  font-size: .75rem;
+  font-size: .72rem;
 }
 
 /* =========================================================
@@ -372,8 +425,8 @@ button { font: inherit; cursor: pointer; }
 .hero {
   position: relative;
   min-height: 100vh;
-  margin-top: -84px;
-  padding: 150px 6vw 120px;
+  margin-top: -96px;
+  padding: 160px 6vw 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1073,9 +1126,6 @@ body.is-calm main, body.is-calm .topbar { filter: brightness(.45) saturate(.7); 
 }
 
 /* header logo */
-.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-.slot--logo { width: 44px; height: 44px; border-radius: 12px; }
-.slot--logo img { filter: drop-shadow(0 2px 4px rgba(0,10,40,.5)); }
 
 /* hero floating products */
 .slot--float {
