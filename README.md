@@ -25,3 +25,18 @@ public/
 ```
 
 Website created by [ShakurWebsites](https://www.shakuryon.com)
+
+
+## Alternate direction: Aquatic Commercial Futurism
+
+Branch: `aquatic-commercial-futurism`
+
+This visual-direction pass keeps the original page structure and ordering interactions, but makes the McDonald's identity more immediate and shifts the atmosphere from a mostly abstract deep-ocean interface toward an optimistic aquatic future:
+
+- McDonald's is named directly in the entry screen, hero, menu framing, and location copy.
+- The first flagship location is now the **Coral Reef Branch**.
+- A custom SVG panorama introduces a glass-and-water McDonald's pavilion, bright sky, rolling green hills, and reflective water.
+- Custom SVG arches and wordmark assets give the brand a setting-specific treatment.
+- A separate `aquatic-direction.css` stylesheet layers the new visual treatment over the existing styles, so the original direction remains easy to compare and the existing layout/JS structure stays intact.
+
+The product illustrations and remaining location imagery are still placeholders. The SVG panorama is concept artwork, not a final photographic restaurant image. This remains a fan-made design concept and is not affiliated with McDonald's Corporation.
