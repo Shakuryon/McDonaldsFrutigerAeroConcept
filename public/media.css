@@ -12,7 +12,7 @@
 
 @media (max-width: 860px) {
   .nav { display: none; }
-  .navbar { justify-content: flex-end; }
+  .bar--main { justify-content: flex-end; }
   .rewards { flex-direction: column; text-align: center; }
   .rewards-copy { align-items: center; }
   .store-badges { justify-content: center; }
@@ -21,9 +21,10 @@
 }
 
 @media (max-width: 600px) {
-  .topbar { padding-left: 30px; width: calc(100% - 20px); }
-  .navbar { height: 46px; padding-left: 64px; justify-content: flex-end; }
-  .brand { left: -30px; }
+  .topbar { width: calc(100% - 20px); }
+  .navbar { gap: 8px; }
+  .bar { height: 44px; }
+  .bar--cap { flex-basis: 26px; }
   .hero { padding: 130px 5vw 120px; }
   .hero h1 { font-size: 3.1rem; }
   .hero-sub { font-size: 1rem; }

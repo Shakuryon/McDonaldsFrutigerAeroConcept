@@ -289,26 +289,29 @@ button { font: inherit; cursor: pointer; }
 /* =========================================================
    HEADER
    ========================================================= */
-/* 2006-style glossy candy bar with the logo badge breaking out of it */
+/* 2006-style split bar:  [cap piece]  [logo]  [main bar with nav + bag]
+   one flex row; the logo sits in the gap and never touches either piece */
 .topbar {
   position: sticky;
   top: 18px;
   z-index: 50;
-  width: min(1180px, calc(100% - 32px));
+  width: min(1200px, calc(100% - 32px));
   margin: 26px auto 0;
-  padding-left: 52px;                 /* room for the badge to hang off the left */
 }
 .navbar {
-  position: relative;
   display: flex;
+  flex-direction: row;
   align-items: center;
+  gap: 12px;
+}
+.bar {
+  position: relative;
   height: 52px;
-  padding: 0 .45rem 0 96px;           /* badge sits over the left end */
   border-radius: 999px;
   background:
     linear-gradient(180deg,
-      #8fe2ff 0%, #3fb2f5 18%, #1a7fe0 46%,   /* top gloss */
-      #0a4fa8 50%, #0b5cbf 72%, #2a8fe8 100%); /* hard Y2K split + bottom bounce light */
+      #8fe2ff 0%, #3fb2f5 18%, #1a7fe0 46%,
+      #0a4fa8 50%, #0b5cbf 72%, #2a8fe8 100%);
   border: 1px solid rgba(200,242,255,.85);
   box-shadow:
     0 12px 30px rgba(0,8,30,.55),
@@ -316,16 +319,23 @@ button { font: inherit; cursor: pointer; }
     inset 0 -3px 6px rgba(1,10,31,.45),
     inset 0 2px 0 rgba(255,255,255,.75);
 }
-.navbar::before {                     /* the shiny highlight strip across the top half */
+.bar::before {                       /* shiny highlight strip across the top half */
   content: '';
   position: absolute;
-  left: 22px; right: 22px; top: 3px;
+  left: 14px; right: 14px; top: 3px;
   height: 42%;
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,.08));
   pointer-events: none;
 }
-.navbar::after {                      /* soft travelling shine */
+.bar--cap { flex: 0 0 64px; }        /* the short broken-off left piece */
+.bar--main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 .45rem 0 .6rem;
+}
+.bar--main::after {                  /* soft travelling shine */
   content: '';
   position: absolute;
   inset: 0;
@@ -337,18 +347,14 @@ button { font: inherit; cursor: pointer; }
 }
 @keyframes barShine { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
 
-/* logo badge: bigger than the bar, overlapping top and bottom */
+/* logo: its own item in the row, taller than the bars */
 .brand {
-  position: absolute;
-  left: -46px;
-  top: 50%;
-  transform: translateY(-54%);
-  z-index: 3;
+  flex: 0 0 auto;
   display: flex;
   text-decoration: none;
   transition: transform .3s var(--ease);
 }
-.brand:hover { transform: translateY(-54%) scale(1.06) rotate(-3deg); }
+.brand:hover { transform: scale(1.06) rotate(-3deg); }
 .slot--logo { width: 118px; height: 92px; border-radius: 18px; }
 .slot--logo img { filter: drop-shadow(0 6px 10px rgba(0,8,30,.6)) drop-shadow(0 0 14px rgba(111,216,255,.35)); }
 
