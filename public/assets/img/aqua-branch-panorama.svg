@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1689ec"/><stop offset=".62" stop-color="#8ce7ff"/><stop offset="1" stop-color="#d7fbff"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#b4ef75"/><stop offset="1" stop-color="#319b65"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#b8f6ff" stop-opacity=".9"/><stop offset=".45" stop-color="#0787d5" stop-opacity=".76"/><stop offset="1" stop-color="#003b89" stop-opacity=".92"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#f3ffff"/><stop offset=".4" stop-color="#55dfff"/><stop offset="1" stop-color="#0873c4"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8df4ff" stop-opacity=".8"/><stop offset="1" stop-color="#0879bb" stop-opacity=".9"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#fff" opacity=".88"><path d="M80 160q35-75 90-25 40-62 91-5 73-4 70 52H76q-30-5 4-22z"/><path d="M1170 105q38-67 89-22 43-63 94-2 70-1 66 48h-265q-20-7 16-24z"/></g>
+<path d="M0 440Q220 315 430 410t410-10q200-95 390 10t370-10v220H0z" fill="#7edb72"/>
+<path d="M0 510Q240 400 460 495t420-30q210-90 420 20t300-5v220H0z" fill="url(#hill)"/>
+<path d="M0 635q230-90 470-15t420-20q300-100 710 25v275H0z" fill="#329b67"/>
+<g opacity=".55" stroke="#e6ffb5" stroke-width="8" fill="none"><path d="M40 655q230-105 470-24"/><path d="M940 580q220-100 540 8"/></g>
+<!-- glass pavilion -->
+<ellipse cx="1070" cy="780" rx="500" ry="62" fill="#0078b9" opacity=".35"/>
+<path d="M690 735V405q0-175 330-175t330 175v330z" fill="url(#glass)" stroke="#d8ffff" stroke-width="13"/>
+<path d="M670 410q20-220 350-220t350 220q-170-84-350-84T670 410z" fill="url(#roof)" stroke="#efffff" stroke-width="14"/>
+<path d="M685 412q330-160 660 0" fill="none" stroke="#baff76" stroke-width="15" filter="url(#glow)"/>
+<path d="M770 735V440q0-120 250-120t250 120v295" fill="none" stroke="#aaf4ff" stroke-width="8" opacity=".9"/>
+<path d="M890 735V470q0-75 130-75t130 75v265" fill="#013b76" opacity=".65" stroke="#d9ffff" stroke-width="8"/>
+<path d="M690 735h660" stroke="#c4fbff" stroke-width="14"/>
+<g fill="#fff" opacity=".8"><path d="M760 475h80v12h-80zM1160 475h80v12h-80z"/><path d="M805 530h70v80h-70zM1180 530h70v80h-70z" fill="#4bd4ff" opacity=".7"/></g>
+<!-- golden arches -->
+<g transform="translate(1035 310)" fill="none" stroke="#ffcb05" stroke-width="28" stroke-linecap="round" filter="url(#glow)">
+ <path d="M0 105Q0-15 62-15Q125-15 125 105"/>
+ <path d="M125 105Q125-15 188-15Q250-15 250 105"/>
+</g>
+<text x="1160" y="470" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="800" text-anchor="middle" stroke="#07518d" stroke-width="2" paint-order="stroke">McDonald's</text>
+<!-- reflective water forecourt -->
+<path d="M0 730q300-45 600 8t1000-8v170H0z" fill="url(#water)" opacity=".9"/>
+<g fill="none" stroke="#d5ffff" opacity=".65"><path d="M120 790q180-22 360 0t360 0t360 0t360 0" stroke-width="7"/><path d="M260 842q160-15 320 0t320 0t320 0" stroke-width="4"/></g>
+<g fill="#e9ffbd"><circle cx="560" cy="685" r="8"/><circle cx="610" cy="710" r="6"/><circle cx="1400" cy="690" r="9"/></g>
+</svg>
