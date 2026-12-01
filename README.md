@@ -20,7 +20,8 @@ public/
   styles.css
   media.css
   index.js
-  assets/img/      <- generated water textures
+  assets/img/      <- generated water textures + your images (see slot list)
+                      header logo slot: logo-badge.png (~240x190, transparent)
   assets/audio/greeting.mp3   <- add Shak's virtualized greeting here
 ```
 
