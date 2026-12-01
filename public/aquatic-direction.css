@@ -1,0 +1,99 @@
+/* Aquatic commercial futurism — alternate direction exploration.
+   Keeps the existing page structure and interactions intact. */
+:root {
+  --trench: #032449;
+  --abyss: #07518b;
+  --deep: #0879b9;
+  --ocean: #12a6d5;
+  --azure: #42c9ee;
+  --crystal: #8df4ff;
+  --ice: #d7fbff;
+  --pearl: #f4ffff;
+  --glass-edge: rgba(210, 255, 255, .76);
+  --shadow: 0 22px 55px rgba(0, 47, 91, .28);
+}
+body { background: #0879b9; }
+.ocean-grad {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.55), transparent 32%),
+    linear-gradient(180deg, #138be3 0%, #54d8f2 34%, #087db9 72%, #033a71 100%);
+}
+.ocean-surface {
+  opacity: .72;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(116,239,255,.08) 24%, transparent 58%);
+}
+.godrays { opacity: .65; }
+.hero {
+  isolation: isolate;
+  min-height: 760px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7% -4% 0 27%;
+  background: url("assets/img/aqua-branch-panorama.svg") center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 36px rgba(0,45,95,.2));
+}
+.hero-copy { position: relative; z-index: 2; }
+.hero-sub { max-width: 540px; text-shadow: 0 2px 12px rgba(0,42,83,.55); }
+.hero .eyebrow, .section-head .eyebrow { color: #eaffff; text-shadow: 0 2px 10px rgba(0,48,90,.45); }
+.hero-year { color: rgba(220,255,255,.16); }
+.chrome {
+  background: linear-gradient(180deg, #fff 0%, #d9fbff 30%, #74e7ff 54%, #0783bd 58%, #d7ffff 84%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 rgba(0,52,96,.45)) drop-shadow(0 0 18px rgba(175,250,255,.6));
+}
+.topbar {
+  background: linear-gradient(180deg, rgba(231,253,255,.88), rgba(94,204,238,.58));
+  border-bottom: 1px solid rgba(255,255,255,.72);
+  box-shadow: 0 8px 30px rgba(0,62,112,.16), inset 0 -1px rgba(255,255,255,.55);
+  backdrop-filter: blur(18px);
+}
+.wordmark-text { color: #fff; text-shadow: 0 2px 8px #07518b; }
+.wordmark-tag { color: #eaffff; }
+.brand .slot--logo { width: 48px; height: 48px; }
+.nav a { color: #064875; text-shadow: none; }
+.nav a:hover { color: #fff; }
+.bag-btn {
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(158,242,255,.72));
+  color: #064875;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 5px #fff, 0 5px 16px rgba(0,70,120,.2);
+}
+.panel, .loc.panel, .deal.panel, .item.panel {
+  background: linear-gradient(145deg, rgba(236,255,255,.78), rgba(80,198,235,.4) 55%, rgba(4,102,165,.34));
+  border: 1px solid rgba(230,255,255,.82);
+  box-shadow: 0 18px 40px rgba(0,57,106,.22), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -12px 30px rgba(0,120,180,.12);
+  backdrop-filter: blur(15px);
+}
+.btn:hover { transform: none; filter: brightness(1.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.65), 0 0 24px rgba(165,250,255,.45); }
+.btn:active { transform: scale(.985); }
+.btn--crystal {
+  background: linear-gradient(180deg, rgba(240,255,255,.72), rgba(45,180,225,.56) 55%, rgba(0,83,145,.72));
+  color: #fff;
+  text-shadow: 0 1px 5px #034b80;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -4px 12px rgba(0,52,103,.25), 0 8px 22px rgba(0,64,112,.22);
+}
+.btn--yellow { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -4px 10px rgba(150,70,0,.22), 0 8px 22px rgba(0,64,112,.18); }
+.section-sub, .section p { text-shadow: 0 1px 8px rgba(0,45,85,.18); }
+.waves .w { filter: saturate(1.2) brightness(1.18); }
+.footer { background: linear-gradient(180deg, #087eb5, #03365f); }
+.clock {
+  background: linear-gradient(145deg, rgba(238,255,255,.82), rgba(87,207,237,.62));
+  color: #064875;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 14px 34px rgba(0,55,105,.2), inset 0 1px 0 #fff;
+}
+.clock-label, .clock-date { color: #17668d; }
+@media (max-width: 900px) {
+  .hero::before { inset: 22% -15% 0 8%; opacity: .54; background-position: center bottom; }
+  .hero-copy { max-width: 680px; }
+}
+@media (max-width: 600px) {
+  .hero { min-height: 720px; }
+  .hero::before { inset: 38% -30% 0 -18%; opacity: .42; }
+}
