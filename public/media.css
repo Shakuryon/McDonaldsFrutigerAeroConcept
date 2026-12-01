@@ -1,0 +1,52 @@
+/* =========================================================
+   Responsive + accessibility
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .rewards { gap: 2rem; }
+}
+
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .rewards { flex-direction: column; text-align: center; }
+  .rewards-copy { align-items: center; }
+  .store-badges { justify-content: center; }
+  .phone { flex-basis: auto; width: 240px; height: 440px; }
+  .waves { height: 110px; }
+}
+
+@media (max-width: 600px) {
+  .topbar { padding: .45rem .45rem .45rem 1rem; }
+  .wordmark-text { font-size: 1.05rem; }
+  .wordmark-tag { font-size: .52rem; }
+  .hero { padding: 130px 5vw 120px; }
+  .hero h1 { font-size: 3.1rem; }
+  .hero-sub { font-size: 1rem; }
+  .btn--big { padding: .95rem 1.4rem; font-size: .8rem; }
+  .section { padding-top: 60px; }
+  .item, .deal, .loc { max-width: 100%; }
+  .tabs button { padding: .5rem .8rem; font-size: .66rem; }
+  .clock { left: 10px; bottom: 10px; min-width: 128px; padding: .5rem .9rem .55rem; border-radius: 20px; }
+  .clock-time { font-size: 1.45rem; }
+  .clock-label, .clock-date { font-size: .46rem; }
+  .sound-toggle { width: 48px; height: 48px; right: 10px; bottom: 10px; font-size: 1.15rem; }
+  .modal-card { padding: 1.7rem 1.1rem 1.3rem; border-radius: 30px; }
+  .modal-card h2 { font-size: 1.2rem; }
+  .orb-pct b { font-size: 2.6rem; }
+  .slot--float { width: 90px; opacity: .8; }
+  .slot--float-l { left: -10px; top: 70%; }
+  .slot--float-r { right: -10px; top: 18%; }
+  .slot--logo { width: 34px; height: 34px; }
+}
+
+/* Less motion = stiller water, same experience */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .love-mid, .love-small, .love-hug { opacity: 1; }
+  #bubbles { display: none; }
+}

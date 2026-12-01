@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>McDonald's · Blue Universe — A ShakurWebsites Design Concept</title>
+  <meta name="description" content="A fan-made Y2K underwater design concept: McDonald's online ordering as it exists in the Blue Universe. Not affiliated with McDonald's.">
+  <meta name="theme-color" content="#021a40">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta property="og:image" content="assets/img/og-share.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="media.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div id="preloader" class="preloader" role="dialog" aria-modal="true" aria-label="Loading the Blue Universe">
+    <div class="pre-caustics" aria-hidden="true"></div>
+    <div class="pre-inner">
+      <div class="orb" aria-hidden="true">
+        <div class="orb-water" id="orbWater"><span class="orb-wave"></span></div>
+        <span class="orb-pct"><b id="prePct">0</b>%</span>
+        <span class="orb-shine"></span>
+      </div>
+      <ul class="boot-lines" id="bootLines" aria-live="polite"></ul>
+      <div class="dive" id="diveGate" hidden>
+        <p class="dive-title">You've reached the <span>Blue Universe</span></p>
+        <p class="dive-sub">Time moves a little differently down here. The ocean is everywhere. Don't worry, you can breathe.</p>
+        <div class="dive-btns">
+          <button class="btn btn--yellow" id="diveSound"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> Dive in with sound</button>
+          <button class="btn btn--crystal" id="diveQuiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Dive in quietly</button>
+        </div>
+      </div>
+    </div>
+    <div class="splash" id="splash" aria-hidden="true"></div>
+  </div>
+
+  <!-- ============ THE OCEAN (fixed, always there) ============ -->
+  <div class="ocean" aria-hidden="true">
+    <div class="ocean-grad"></div>
+    <div class="ocean-surface"></div>
+    <div class="godrays"></div>
+    <div class="caustics caustics--a"></div>
+    <div class="caustics caustics--b"></div>
+    <canvas id="bubbles"></canvas>
+    <div class="ocean-vignette"></div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topbar" id="top">
+    <a href="#top" class="brand" aria-label="McDonald's Blue Universe home">
+      <span class="slot slot--logo" data-label="logo-mark.png"><img src="assets/img/logo-mark.png" alt="McDonald's Blue Universe logo mark" loading="lazy"></span>
+      <span class="wordmark">
+        <span class="wordmark-text">McDonald's</span>
+        <span class="wordmark-tag">Blue Universe ✦ Est. Forever</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#deals">Deals</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#dive">Locations</a>
+    </nav>
+    <button class="bag-btn" id="bagBtn" aria-label="Open your bag">
+      <span class="bag-label">Bag</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== HERO: big type in the deep ===== -->
+    <section class="hero" id="hero">
+      <span class="hero-year" aria-hidden="true">BLUE</span>
+      <div class="hero-sparkles" aria-hidden="true">
+        <i style="top:18%;left:12%"></i><i style="top:30%;left:84%;--d:1.2s"></i><i style="top:64%;left:8%;--d:2.1s"></i>
+        <i style="top:72%;left:90%;--d:.6s"></i><i style="top:12%;left:58%;--d:1.7s"></i><i style="top:82%;left:40%;--d:2.6s"></i>
+      </div>
+      <span class="slot slot--float slot--float-l" data-label="hero-float-drink.png"><img src="assets/img/hero-float-drink.png" alt="Glossy blue fizz drink cup floating in the deep" loading="lazy"></span>
+      <span class="slot slot--float slot--float-r" data-label="hero-float-fries.png"><img src="assets/img/hero-float-fries.png" alt="Bubble Fries carton drifting underwater" loading="lazy"></span>
+      <div class="hero-copy">
+        <p class="eyebrow">✦ Now serving the deep ✦ Online ordering is here ✦</p>
+        <h1>
+          <span class="hl chrome">Order</span>
+          <span class="hl chrome">Ahead.</span>
+          <span class="hl chrome hl--gold">Float On In.</span>
+        </h1>
+        <p class="hero-sub">Just launched down here: order from anywhere in the ocean, skip the line, and pick it up without ever coming up for air.</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn--yellow btn--big">Start your order</a>
+          <a href="#deals" class="btn btn--crystal btn--big">Today's deals</a>
+        </div>
+      </div>
+      <a href="#menu" class="scroll-cue" aria-label="Scroll down to the menu"><span></span>dive deeper</a>
+    </section>
+
+    <div class="waves" aria-hidden="true"><span class="w w3"></span><span class="w w2"></span><span class="w w1"></span></div>
+
+    <!-- ===== MENU ===== -->
+    <section class="section" id="menu">
+      <div class="section-head">
+        <p class="eyebrow">✦ Blue Universe exclusives ✦</p>
+        <h2 class="chrome">The Menu</h2>
+        <p class="section-sub">Only in this universe. Tap + to add it to your bag.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs">
+        <button role="tab" aria-selected="true" data-cat="all">All</button>
+        <button role="tab" aria-selected="false" data-cat="burgers">Burgers</button>
+        <button role="tab" aria-selected="false" data-cat="chicken">Chicken &amp; Fish</button>
+        <button role="tab" aria-selected="false" data-cat="sides">Sides</button>
+        <button role="tab" aria-selected="false" data-cat="sweets">Sweets &amp; Sips</button>
+      </div>
+      <div class="menu-list" id="menuList"></div>
+    </section>
+
+    <div class="waves waves--flip" aria-hidden="true"><span class="w w3"></span><span class="w w2"></span><span class="w w1"></span></div>
+
+    <!-- ===== DEALS ===== -->
+    <section class="section" id="deals">
+      <div class="section-head">
+        <p class="eyebrow">✦ Fresh from the current ✦</p>
+        <h2 class="chrome">Today's Deals</h2>
+        <p class="section-sub">Ordering online is brand new down here, so we're celebrating.</p>
+      </div>
+      <div class="deals" id="dealList"></div>
+    </section>
+
+    <div class="waves" aria-hidden="true"><span class="w w3"></span><span class="w w2"></span><span class="w w1"></span></div>
+
+    <!-- ===== REWARDS ===== -->
+    <section class="section rewards" id="rewards">
+      <div class="rewards-copy">
+        <p class="eyebrow">✦ McBlue Rewards ✦</p>
+        <h2 class="chrome">Fill your bubble.</h2>
+        <p>Every order adds a bubble to your meter. Fill all five and your next Deep Blue McFlurry is on us. Get the McBlue app on your favorite translucent phone.</p>
+        <div class="meter" aria-label="Rewards meter">
+          <div class="meter-fill" id="meterFill"></div>
+          <span class="meter-label" id="meterLabel">0 / 5 bubbles</span>
+        </div>
+        <div class="store-badges">
+          <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Get it on the <strong>Blue Store</strong></span>
+          <span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg> Get it on <strong>Aqua Play</strong></span>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-top"><span class="slot slot--applogo" data-label="app-logo.png"><img src="assets/img/app-logo.png" alt="McBlue app logo" loading="lazy"></span>McBlue</div>
+          <div class="phone-orb"><span class="slot slot--orb" data-label="rewards-mcflurry.png"><img src="assets/img/rewards-mcflurry.png" alt="Deep Blue McFlurry reward" loading="lazy"></span></div>
+          <p class="phone-txt">1 free McFlurry<br><small>ready when you are</small></p>
+          <div class="phone-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        </div>
+        <span class="phone-shine"></span>
+      </div>
+    </section>
+
+    <div class="waves waves--flip" aria-hidden="true"><span class="w w3"></span><span class="w w2"></span><span class="w w1"></span></div>
+
+    <!-- ===== DIVE-THRU ===== -->
+    <section class="section dive-thru" id="dive">
+      <div class="section-head">
+        <p class="eyebrow">✦ Drive-thru · Dive-thru · Swim-thru ✦</p>
+        <h2 class="chrome">Find us on the ocean floor.</h2>
+        <p class="section-sub">Every Blue Universe location is open 24/7. The ocean never sleeps, and neither do the fryers.</p>
+      </div>
+      <div class="locations">
+        <article class="loc panel"><span class="slot slot--loc" data-label="loc-coral-reef.png"><img src="assets/img/loc-coral-reef.png" alt="Crystal restaurant by a kelp forest on Coral Reef Blvd." loading="lazy"></span><span class="loc-depth">−40 m</span><h3>Coral Reef Blvd.</h3><p>Next to the kelp forest, past the crystal pillars.</p></article>
+        <article class="loc panel"><span class="slot slot--loc" data-label="loc-lagoon-heights.png"><img src="assets/img/loc-lagoon-heights.png" alt="Round glass restaurant with a glowing halo at Lagoon Heights" loading="lazy"></span><span class="loc-depth">−120 m</span><h3>Lagoon Heights</h3><p>The round one with the glowing halo. You can't miss it.</p></article>
+        <article class="loc panel"><span class="slot slot--loc" data-label="loc-the-trench.png"><img src="assets/img/loc-the-trench.png" alt="Deep-sea drive-thru glowing in the dark trench" loading="lazy"></span><span class="loc-depth">−300 m</span><h3>The Trench</h3><p>Deepest drive-thru in the universe. Bring a flashlight.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER / SEA FLOOR ============ -->
+  <footer class="footer">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <span class="slot slot--footlogo" data-label="logo-full.png"><img src="assets/img/logo-full.png" alt="McDonald's Blue Universe full logo" loading="lazy"></span>
+      <p class="disclaimer"><strong>Design art only.</strong> This is a fan-made design concept imagining a McDonald's from another universe. It is not affiliated with, endorsed by, or connected to McDonald's Corporation. "McDonald's" and related names are trademarks of their respective owner. No real orders, no payments, no sign-ins, and no data collected — ever. Notes written to your other self are never saved or sent anywhere.</p>
+      <p class="credit">Website created by <a href="https://www.shakuryon.com" target="_blank" rel="noopener">ShakurWebsites</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ CRYSTAL CLOCK ============ -->
+  <aside class="clock" id="clock" aria-label="Blue Universe time">
+    <span class="clock-label">Blue Universe Time</span>
+    <span class="clock-time" id="clockTime">12:00<small id="clockAmPm">PM</small></span>
+    <span class="clock-date" id="clockDate">DEC 01 ✦ 20XX</span>
+    <span class="clock-shine"></span>
+    <button class="clock-min" id="clockMin" aria-label="Minimize clock">–</button>
+  </aside>
+
+  <!-- ============ SOUND TOGGLE ============ -->
+  <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Turn sound on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+  <!-- ============ BAG DRAWER ============ -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true">
+    <div class="bag-head">
+      <h2>Your Bag</h2>
+      <button class="x-btn" id="bagClose" aria-label="Close bag">✕</button>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot">
+      <div class="bag-row"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+      <div class="bag-row bag-row--sm"><span>Ocean tax</span><span>$0.00</span></div>
+      <div class="bag-row bag-row--sm"><span>Delivery to the other you</span><span>Free, always</span></div>
+      <div class="bag-row bag-row--total"><span>Total</span><span id="grandTotal">$0.00</span></div>
+      <button class="btn btn--yellow btn--wide" id="placeOrder" disabled>Place Order</button>
+      <p class="bag-note">No card. No sign-in. Nothing is ever charged.</p>
+    </div>
+  </aside>
+
+  <!-- ============ ORDER FLOW MODAL ============ -->
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <!-- ============ LOVE JUMPSCARE ============ -->
+  <div class="love" id="love" hidden aria-live="assertive">
+    <div class="love-burst" id="loveBurst"></div>
+    <div class="love-copy">
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffcb05"/><stop offset="1" stop-color="#e89a00"/></linearGradient></defs><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="url(#hg)"/><ellipse cx="8" cy="8.3" rx="2.6" ry="1.4" fill="#fff" opacity=".7"/></svg>
+      <p class="love-big">THEY GOT IT.</p>
+      <p class="love-mid">And trust us: the other you loves you.</p>
+      <p class="love-small">So do we. — Shak &amp; the Blue Universe crew</p>
+      <p class="love-hug">And this universe is lucky to have you too.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
