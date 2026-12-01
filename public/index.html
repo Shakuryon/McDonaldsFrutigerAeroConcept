@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>McDonald's · Blue Universe — A ShakurWebsites Design Concept</title>
-  <meta name="description" content="A fan-made Y2K underwater design concept: McDonald's online ordering as it exists in the Blue Universe. Not affiliated with McDonald's.">
+  <title>McDonald's · Blue Universe · Aquatic Branch — A ShakurWebsites Design Concept</title>
+  <meta name="description" content="A fan-made McDonald's design concept imagining an aquatic, glass-and-water future. Not affiliated with McDonald's.">
   <meta name="theme-color" content="#021a40">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,11 +13,12 @@
   <meta property="og:image" content="assets/img/og-share.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="media.css">
+  <link rel="stylesheet" href="aquatic-direction.css">
 </head>
 <body class="is-loading">
 
   <!-- ============ PRELOADER ============ -->
-  <div id="preloader" class="preloader" role="dialog" aria-modal="true" aria-label="Loading the Blue Universe">
+  <div id="preloader" class="preloader" role="dialog" aria-modal="true" aria-label="Loading McDonald's Blue Universe">
     <div class="pre-caustics" aria-hidden="true"></div>
     <div class="pre-inner">
       <div class="orb" aria-hidden="true">
@@ -27,8 +28,8 @@
       </div>
       <ul class="boot-lines" id="bootLines" aria-live="polite"></ul>
       <div class="dive" id="diveGate" hidden>
-        <p class="dive-title">You've reached the <span>Blue Universe</span></p>
-        <p class="dive-sub">Time moves a little differently down here. The ocean is everywhere. Don't worry, you can breathe.</p>
+        <p class="dive-title">You've reached <span>McDonald's Blue Universe</span></p>
+        <p class="dive-sub">Welcome to a brighter McDonald's: glass, water, open skies, and a little more wonder in every direction.</p>
         <div class="dive-btns">
           <button class="btn btn--yellow" id="diveSound"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> Dive in with sound</button>
           <button class="btn btn--crystal" id="diveQuiet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Dive in quietly</button>
@@ -52,10 +53,10 @@
   <!-- ============ HEADER ============ -->
   <header class="topbar" id="top">
     <a href="#top" class="brand" aria-label="McDonald's Blue Universe home">
-      <span class="slot slot--logo" data-label="logo-mark.png"><img src="assets/img/logo-mark.png" alt="McDonald's Blue Universe logo mark" loading="lazy"></span>
+      <span class="slot slot--logo" data-label="logo-mark.png"><img src="assets/img/mcd-aqua-mark.svg" alt="McDonald's Blue Universe logo mark" loading="lazy"></span>
       <span class="wordmark">
         <span class="wordmark-text">McDonald's</span>
-        <span class="wordmark-tag">Blue Universe ✦ Est. Forever</span>
+        <span class="wordmark-tag">AQUATIC BRANCH ✦ EST. FOREVER</span>
       </span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -81,13 +82,13 @@
       <span class="slot slot--float slot--float-l" data-label="hero-float-drink.png"><img src="assets/img/hero-float-drink.png" alt="Glossy blue fizz drink cup floating in the deep" loading="lazy"></span>
       <span class="slot slot--float slot--float-r" data-label="hero-float-fries.png"><img src="assets/img/hero-float-fries.png" alt="Bubble Fries carton drifting underwater" loading="lazy"></span>
       <div class="hero-copy">
-        <p class="eyebrow">✦ Now serving the deep ✦ Online ordering is here ✦</p>
+        <p class="eyebrow">✦ McDonald's, beneath a brighter horizon ✦</p>
         <h1>
           <span class="hl chrome">Order</span>
           <span class="hl chrome">Ahead.</span>
           <span class="hl chrome hl--gold">Float On In.</span>
         </h1>
-        <p class="hero-sub">Just launched down here: order from anywhere in the ocean, skip the line, and pick it up without ever coming up for air.</p>
+        <p class="hero-sub">Your McDonald's favorites, reimagined for a world of glass architecture, clear water, and endless blue skies.</p>
         <div class="hero-ctas">
           <a href="#menu" class="btn btn--yellow btn--big">Start your order</a>
           <a href="#deals" class="btn btn--crystal btn--big">Today's deals</a>
@@ -101,9 +102,9 @@
     <!-- ===== MENU ===== -->
     <section class="section" id="menu">
       <div class="section-head">
-        <p class="eyebrow">✦ Blue Universe exclusives ✦</p>
+        <p class="eyebrow">✦ McDonald's Blue Universe · exclusive menu ✦</p>
         <h2 class="chrome">The Menu</h2>
-        <p class="section-sub">Only in this universe. Tap + to add it to your bag.</p>
+        <p class="section-sub">Classic McDonald's spirit, with a few specialties from this side of the horizon. Tap + to add it to your bag.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs">
         <button role="tab" aria-selected="true" data-cat="all">All</button>
@@ -120,9 +121,9 @@
     <!-- ===== DEALS ===== -->
     <section class="section" id="deals">
       <div class="section-head">
-        <p class="eyebrow">✦ Fresh from the current ✦</p>
+        <p class="eyebrow">✦ Fresh from the McDonald's kitchen ✦</p>
         <h2 class="chrome">Today's Deals</h2>
-        <p class="section-sub">Ordering online is brand new down here, so we're celebrating.</p>
+        <p class="section-sub">A little something special from your neighborhood aquatic branch.</p>
       </div>
       <div class="deals" id="dealList"></div>
     </section>
@@ -161,11 +162,11 @@
     <section class="section dive-thru" id="dive">
       <div class="section-head">
         <p class="eyebrow">✦ Drive-thru · Dive-thru · Swim-thru ✦</p>
-        <h2 class="chrome">Find us on the ocean floor.</h2>
-        <p class="section-sub">Every Blue Universe location is open 24/7. The ocean never sleeps, and neither do the fryers.</p>
+        <h2 class="chrome">Find your nearest branch.</h2>
+        <p class="section-sub">From the sunlit reef coast to the quiet edge of the trench, there's always a McDonald's nearby.</p>
       </div>
       <div class="locations">
-        <article class="loc panel"><span class="slot slot--loc" data-label="loc-coral-reef.png"><img src="assets/img/loc-coral-reef.png" alt="Crystal restaurant by a kelp forest on Coral Reef Blvd." loading="lazy"></span><span class="loc-depth">−40 m</span><h3>Coral Reef Blvd.</h3><p>Next to the kelp forest, past the crystal pillars.</p></article>
+        <article class="loc panel"><span class="slot slot--loc" data-label="coral-reef-branch.svg"><img src="assets/img/aqua-branch-panorama.svg" alt="McDonald's Coral Reef Branch, a glass pavilion beside bright water and rolling green hills." loading="lazy"></span><span class="loc-depth">−40 m</span><h3>Coral Reef Branch</h3><p>Our flagship on the brightwater coast. Look for the glass arches and the green hills.</p></article>
         <article class="loc panel"><span class="slot slot--loc" data-label="loc-lagoon-heights.png"><img src="assets/img/loc-lagoon-heights.png" alt="Round glass restaurant with a glowing halo at Lagoon Heights" loading="lazy"></span><span class="loc-depth">−120 m</span><h3>Lagoon Heights</h3><p>The round one with the glowing halo. You can't miss it.</p></article>
         <article class="loc panel"><span class="slot slot--loc" data-label="loc-the-trench.png"><img src="assets/img/loc-the-trench.png" alt="Deep-sea drive-thru glowing in the dark trench" loading="lazy"></span><span class="loc-depth">−300 m</span><h3>The Trench</h3><p>Deepest drive-thru in the universe. Bring a flashlight.</p></article>
       </div>
@@ -176,7 +177,7 @@
   <footer class="footer">
     <div class="floor" aria-hidden="true"></div>
     <div class="footer-inner">
-      <span class="slot slot--footlogo" data-label="logo-full.png"><img src="assets/img/logo-full.png" alt="McDonald's Blue Universe full logo" loading="lazy"></span>
+      <span class="slot slot--footlogo" data-label="logo-full.png"><img src="assets/img/mcd-aqua-wordmark.svg" alt="McDonald's Blue Universe full logo" loading="lazy"></span>
       <p class="disclaimer"><strong>Design art only.</strong> This is a fan-made design concept imagining a McDonald's from another universe. It is not affiliated with, endorsed by, or connected to McDonald's Corporation. "McDonald's" and related names are trademarks of their respective owner. No real orders, no payments, no sign-ins, and no data collected — ever. Notes written to your other self are never saved or sent anywhere.</p>
       <p class="credit">Website created by <a href="https://www.shakuryon.com" target="_blank" rel="noopener">ShakurWebsites</a></p>
     </div>
